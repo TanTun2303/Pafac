@@ -1,0 +1,21 @@
+{
+ "status": "launched",
+ "start_time": 456,
+ "queue_runs": [
+  "baseline_s0"
+ ],
+ "env": {
+  "python": "3.12"
+ },
+ "choices": [],
+ "pilot": {
+  "measured_minutes": 0.1,
+  "projected_gpu_hours": 0.01
+ },
+ "harness": {
+  "path": "code/eval_test.py",
+  "sha256": "ab",
+  "tests_passed": true,
+  "official_script_checked": null
+ }
+}

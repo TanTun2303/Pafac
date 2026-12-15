@@ -1,0 +1,233 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "review_meta",
+ "type": "object",
+ "required": [
+  "cycle",
+  "round",
+  "scores",
+  "decision",
+  "issues",
+  "audits",
+  "venue_suggestions"
+ ],
+ "properties": {
+  "cycle": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "round": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "scores": {
+   "type": "object",
+   "required": [
+    "novelty",
+    "soundness",
+    "clarity",
+    "significance",
+    "reproducibility",
+    "overall"
+   ],
+   "properties": {
+    "novelty": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 10
+    },
+    "soundness": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 10
+    },
+    "clarity": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 10
+    },
+    "significance": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 10
+    },
+    "reproducibility": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 10
+    },
+    "overall": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 10
+    }
+   }
+  },
+  "decision": {
+   "enum": [
+    "accept",
+    "minor",
+    "major",
+    "reject"
+   ]
+  },
+  "issues": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "level",
+     "severity",
+     "location",
+     "description",
+     "required_action",
+     "source"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "level": {
+      "enum": [
+       "writing",
+       "analysis",
+       "experiment",
+       "idea",
+       "literature"
+      ]
+     },
+     "severity": {
+      "enum": [
+       "minor",
+       "major",
+       "critical"
+      ]
+     },
+     "location": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string",
+      "minLength": 1
+     },
+     "required_action": {
+      "type": "string",
+      "minLength": 1
+     },
+     "source": {
+      "enum": [
+       "r1",
+       "r2",
+       "audit"
+      ]
+     }
+    }
+   }
+  },
+  "audits": {
+   "type": "object",
+   "required": [
+    "numbers",
+    "citations",
+    "code"
+   ],
+   "properties": {
+    "numbers": {
+     "type": "object",
+     "required": [
+      "pass",
+      "mismatches"
+     ],
+     "properties": {
+      "pass": {
+       "type": "boolean"
+      },
+      "mismatches": {
+       "type": "array",
+       "items": {
+        "type": [
+         "string",
+         "object"
+        ]
+       }
+      }
+     }
+    },
+    "citations": {
+     "type": "object",
+     "required": [
+      "pass",
+      "unknown_keys"
+     ],
+     "properties": {
+      "pass": {
+       "type": "boolean"
+      },
+      "unknown_keys": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "code": {
+     "type": "object",
+     "required": [
+      "findings"
+     ],
+     "properties": {
+      "findings": {
+       "type": "array",
+       "items": {
+        "type": [
+         "string",
+         "object"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "venue_suggestions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "venue",
+     "type",
+     "fit_reason"
+    ],
+    "properties": {
+     "venue": {
+      "type": "string",
+      "minLength": 1
+     },
+     "type": {
+      "enum": [
+       "journal",
+       "conference"
+      ]
+     },
+     "fit_reason": {
+      "type": "string",
+      "minLength": 1
+     },
+     "tier": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

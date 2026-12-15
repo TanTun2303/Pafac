@@ -1,0 +1,31 @@
+{
+ "idea_id": "IDEA-1",
+ "hypothesis": "h",
+ "protocol": {
+  "id": "P-1",
+  "why_strongest": "highest",
+  "alternative_id": null
+ },
+ "dataset": "digits",
+ "split": "60/20/20",
+ "sealed_part": "test split",
+ "baseline": {
+  "name": "SVM",
+  "source_key": "a2024",
+  "reported_value": 0.95,
+  "has_public_code": false
+ },
+ "method": "m",
+ "ablations": [
+  "no-aug"
+ ],
+ "metrics": {
+  "primary": "accuracy",
+  "secondary": []
+ },
+ "seeds": 3,
+ "budget": {
+  "gpu_hours_per_idea": 24
+ },
+ "success_criterion": "method > baseline"
+}

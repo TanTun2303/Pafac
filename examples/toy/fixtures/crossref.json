@@ -1,0 +1,71 @@
+{
+ "10.9999/toy.2025.001": {
+  "message": {
+   "title": [
+    "Toy Noise Robustness of Support Vector Machines on Small Digit Images"
+   ],
+   "container-title": [
+    "Toy Journal of Pattern Tests"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2025
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Ada",
+     "family": "Toyfield"
+    }
+   ]
+  }
+ },
+ "10.9999/toy.2025.002": {
+  "message": {
+   "title": [
+    "Toy Gaussian Augmentation Improves Small Classifiers"
+   ],
+   "container-title": [
+    "Toy Journal of Pattern Tests"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2025
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Ben",
+     "family": "Mockman"
+    }
+   ]
+  }
+ },
+ "10.9999/toy.2024.003": {
+  "message": {
+   "title": [
+    "Toy Denoising Projections for Low Resolution Digits"
+   ],
+   "container-title": [
+    "Toy Conference on Learning"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2024
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Cora",
+     "family": "Sample"
+    }
+   ]
+  }
+ }
+}

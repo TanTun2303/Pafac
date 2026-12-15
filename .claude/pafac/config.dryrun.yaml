@@ -1,0 +1,13 @@
+# Merged over config.yaml when PAFAC_DRYRUN=1
+hardware:
+  gpu: none
+budget:
+  gpu_hours_per_idea: 0.2
+  gpu_hours_run_cap: 0.5
+lit:
+  min_verified_papers: 3
+debate:
+  time_cap_min: 4
+  max_rounds: 2
+review:
+  rounds: 1

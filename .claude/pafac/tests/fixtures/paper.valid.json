@@ -1,0 +1,18 @@
+{
+ "key": "a2024",
+ "title": "T",
+ "authors": [
+  "A B"
+ ],
+ "year": 2024,
+ "venue": "V",
+ "venue_type": "journal",
+ "doi": "10.1/x",
+ "citations": 3,
+ "cites_per_year": 1.5,
+ "rank_source": "none",
+ "rank_tier": "unknown",
+ "seed": false,
+ "auto_selected": true,
+ "oa": true
+}

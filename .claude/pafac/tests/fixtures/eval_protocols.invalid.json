@@ -1,0 +1,35 @@
+[
+ {
+  "id": "P-1",
+  "source_paper_key": "a2024",
+  "location": {
+   "page": 2
+  },
+  "task": "classification",
+  "dataset": {
+   "name": "digits"
+  },
+  "split": {
+   "type": "fixed",
+   "details": "60/20/20"
+  },
+  "metrics": [
+   {
+    "name": "accuracy",
+    "definition": "correct/total",
+    "higher_is_better": true
+   }
+  ],
+  "primary_metric": "accuracy",
+  "reported_baselines": [
+   {
+    "method": "SVM",
+    "value": 0.95,
+    "metric": "accuracy",
+    "conditions": "sigma=0",
+    "location": "Table 1"
+   }
+  ],
+  "gaps": []
+ }
+]

@@ -1,0 +1,267 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "state",
+ "type": "object",
+ "required": [
+  "version",
+  "slug",
+  "created",
+  "keywords",
+  "dryrun",
+  "next",
+  "history",
+  "counters",
+  "budget",
+  "debate",
+  "selected_idea",
+  "task_version",
+  "venue_template",
+  "queue",
+  "open_issues"
+ ],
+ "properties": {
+  "version": {
+   "type": "string"
+  },
+  "slug": {
+   "type": "string",
+   "minLength": 1
+  },
+  "created": {
+   "type": "string"
+  },
+  "keywords": {
+   "type": "string"
+  },
+  "dryrun": {
+   "type": "boolean"
+  },
+  "next": {
+   "enum": [
+    "S0",
+    "1L",
+    "1A",
+    "1Q",
+    "2I",
+    "2R",
+    "2C",
+    "G2",
+    "2T",
+    "G2C",
+    "3S",
+    "3W",
+    "3A",
+    "G3",
+    "3T",
+    "4W",
+    "4R",
+    "4D",
+    "DONE"
+   ]
+  },
+  "history": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "step",
+     "status",
+     "ts",
+     "outputs",
+     "note"
+    ],
+    "properties": {
+     "step": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "retry",
+       "failed"
+      ]
+     },
+     "ts": {
+      "type": "string"
+     },
+     "outputs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "counters": {
+   "type": "object",
+   "required": [
+    "lit_extra_search",
+    "debate_round",
+    "idea_changes",
+    "reexperiments",
+    "review_cycle",
+    "review_round",
+    "test_evaluations"
+   ],
+   "properties": {
+    "lit_extra_search": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "debate_round": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "idea_changes": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "reexperiments": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "review_cycle": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "review_round": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "test_evaluations": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "budget": {
+   "type": "object",
+   "required": [
+    "gpu_hours_used",
+    "per_idea",
+    "run_cap"
+   ],
+   "properties": {
+    "gpu_hours_used": {
+     "type": "number",
+     "minimum": 0
+    },
+    "per_idea": {
+     "type": "number"
+    },
+    "run_cap": {
+     "type": "number"
+    }
+   }
+  },
+  "debate": {
+   "type": "object",
+   "required": [
+    "started_at",
+    "top_history"
+   ],
+   "properties": {
+    "started_at": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "top_history": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "selected_idea": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "task_version": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "venue_template": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "queue": {
+   "type": "object",
+   "required": [
+    "pid",
+    "start_time",
+    "status"
+   ],
+   "properties": {
+    "pid": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "start_time": {
+     "anyOf": [
+      {
+       "type": [
+        "string",
+        "number"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "status": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "open_issues": {
+   "type": "array",
+   "items": {
+    "type": [
+     "object",
+     "string"
+    ]
+   }
+  }
+ }
+}

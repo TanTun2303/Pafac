@@ -1,0 +1,45 @@
+{
+ "id": "idea1",
+ "title": "t",
+ "parents": [],
+ "links": {
+  "gaps": [
+   "G1"
+  ],
+  "problems": [],
+  "findings": [
+   "F1"
+  ]
+ },
+ "hypothesis": "h",
+ "method_sketch": "m",
+ "novelty_claim": "n",
+ "nearest_prior_art": [
+  {
+   "key": "a2024",
+   "difference": "d"
+  }
+ ],
+ "expected_contribution": "c",
+ "protocol_id": "P-1",
+ "datasets": [
+  "digits"
+ ],
+ "baselines": [
+  "b"
+ ],
+ "metrics": [
+  "accuracy"
+ ],
+ "compute": {
+  "vram_gb": 0,
+  "gpu_hours": 0.1
+ },
+ "risks": [
+  "r"
+ ],
+ "kill_criteria": [
+  "k"
+ ],
+ "status": "active"
+}

@@ -1,0 +1,162 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "task",
+ "type": "object",
+ "required": [
+  "version",
+  "idea_id",
+  "hypothesis",
+  "protocol",
+  "dataset",
+  "split",
+  "sealed_part",
+  "baseline",
+  "method",
+  "ablations",
+  "metrics",
+  "seeds",
+  "budget",
+  "success_criterion"
+ ],
+ "properties": {
+  "version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "idea_id": {
+   "type": "string",
+   "pattern": "^IDEA-\\d+$"
+  },
+  "hypothesis": {
+   "type": "string",
+   "minLength": 1
+  },
+  "protocol": {
+   "type": "object",
+   "required": [
+    "id",
+    "why_strongest",
+    "alternative_id"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "why_strongest": {
+     "type": "string",
+     "minLength": 1
+    },
+    "alternative_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "dataset": {
+   "type": [
+    "string",
+    "object"
+   ]
+  },
+  "split": {
+   "type": [
+    "string",
+    "object"
+   ]
+  },
+  "sealed_part": {
+   "type": "string",
+   "minLength": 1
+  },
+  "baseline": {
+   "type": "object",
+   "required": [
+    "name",
+    "source_key",
+    "reported_value",
+    "has_public_code"
+   ],
+   "properties": {
+    "name": {
+     "type": "string",
+     "minLength": 1
+    },
+    "source_key": {
+     "type": "string",
+     "minLength": 1
+    },
+    "reported_value": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "has_public_code": {
+     "type": "boolean"
+    }
+   }
+  },
+  "method": {
+   "type": "string",
+   "minLength": 1
+  },
+  "ablations": {
+   "type": "array",
+   "items": {
+    "type": [
+     "string",
+     "object"
+    ]
+   }
+  },
+  "metrics": {
+   "type": "object",
+   "required": [
+    "primary",
+    "secondary"
+   ],
+   "properties": {
+    "primary": {
+     "type": "string",
+     "minLength": 1
+    },
+    "secondary": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "seeds": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "budget": {
+   "type": "object",
+   "required": [
+    "gpu_hours_per_idea"
+   ],
+   "properties": {
+    "gpu_hours_per_idea": {
+     "type": "number"
+    }
+   }
+  },
+  "success_criterion": {
+   "type": "string",
+   "minLength": 1
+  }
+ }
+}

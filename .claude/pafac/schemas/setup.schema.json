@@ -1,0 +1,266 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "setup",
+ "type": "object",
+ "required": [
+  "status",
+  "queue_runs",
+  "env",
+  "choices",
+  "pilot",
+  "harness"
+ ],
+ "properties": {
+  "status": {
+   "enum": [
+    "launched",
+    "not_launched"
+   ]
+  },
+  "queue_runs": {
+   "type": "array",
+   "items": {
+    "type": [
+     "string",
+     "object"
+    ]
+   }
+  },
+  "env": {
+   "type": "object",
+   "required": [
+    "python"
+   ],
+   "properties": {
+    "python": {
+     "type": "string"
+    },
+    "torch": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "cuda": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "gpu": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "choices": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "what",
+     "options",
+     "chosen",
+     "rationale",
+     "deviates_from_task",
+     "changes_hypothesis"
+    ],
+    "properties": {
+     "what": {
+      "type": "string",
+      "minLength": 1
+     },
+     "options": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "chosen": {
+      "type": "string",
+      "minLength": 1
+     },
+     "rationale": {
+      "type": "string",
+      "minLength": 1
+     },
+     "deviates_from_task": {
+      "type": "boolean"
+     },
+     "changes_hypothesis": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "pilot": {
+   "type": "object",
+   "required": [
+    "measured_minutes",
+    "projected_gpu_hours"
+   ],
+   "properties": {
+    "measured_minutes": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "projected_gpu_hours": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "harness": {
+   "type": "object",
+   "required": [
+    "path",
+    "sha256",
+    "tests_passed",
+    "official_script_checked"
+   ],
+   "properties": {
+    "path": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "sha256": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "tests_passed": {
+     "type": "boolean"
+    },
+    "official_script_checked": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "reason": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "pid": {
+   "anyOf": [
+    {
+     "type": "integer",
+     "minimum": 0
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "start_time": {
+   "anyOf": [
+    {
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    {
+     "type": "null"
+    }
+   ]
+  }
+ },
+ "if": {
+  "properties": {
+   "status": {
+    "const": "launched"
+   }
+  }
+ },
+ "then": {
+  "required": [
+   "pid",
+   "start_time"
+  ],
+  "properties": {
+   "pid": {
+    "type": "integer"
+   },
+   "start_time": {
+    "type": [
+     "string",
+     "number"
+    ]
+   },
+   "harness": {
+    "properties": {
+     "tests_passed": {
+      "const": true
+     },
+     "sha256": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ "else": {
+  "required": [
+   "reason"
+  ],
+  "properties": {
+   "reason": {
+    "type": "string",
+    "minLength": 1
+   }
+  }
+ }
+}

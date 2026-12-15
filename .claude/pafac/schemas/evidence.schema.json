@@ -1,0 +1,101 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "evidence",
+ "type": "object",
+ "required": [
+  "id",
+  "paper_key",
+  "location",
+  "kind",
+  "content"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^E\\d+$"
+  },
+  "paper_key": {
+   "type": "string",
+   "minLength": 1
+  },
+  "location": {
+   "type": "object",
+   "minProperties": 1,
+   "properties": {
+    "page": {
+     "anyOf": [
+      {
+       "type": [
+        "integer",
+        "string"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "section": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "table": {
+     "anyOf": [
+      {
+       "type": [
+        "integer",
+        "string"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "figure": {
+     "anyOf": [
+      {
+       "type": [
+        "integer",
+        "string"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "kind": {
+   "enum": [
+    "quote",
+    "number",
+    "table",
+    "figure",
+    "claim"
+   ]
+  },
+  "content": {
+   "type": "string",
+   "pattern": "^\\s*(\\S+\\s+){0,59}\\S+\\s*$",
+   "description": "at most 60 words"
+  },
+  "note": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  }
+ }
+}

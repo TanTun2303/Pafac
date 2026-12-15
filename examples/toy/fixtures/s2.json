@@ -1,0 +1,25 @@
+{
+ "data": [
+  {
+   "title": "Toy Noise Robustness of Support Vector Machines on Small Digit Images.",
+   "authors": [
+    {
+     "name": "Ada Toyfield"
+    }
+   ],
+   "year": 2025,
+   "publicationDate": "2025-03-01",
+   "venue": "Toy Journal of Pattern Tests",
+   "publicationVenue": {
+    "type": "journal"
+   },
+   "externalIds": {
+    "DOI": "10.9999/TOY.2025.001"
+   },
+   "citationCount": 26,
+   "isOpenAccess": true,
+   "openAccessPdf": null,
+   "abstract": "We evaluate an RBF support vector machine on the 8x8 digits dataset under additive Gaussian input noise and report accuracy at several noise levels."
+  }
+ ]
+}

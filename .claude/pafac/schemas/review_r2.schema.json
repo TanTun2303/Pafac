@@ -1,0 +1,43 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "review_r2",
+ "type": "object",
+ "required": [
+  "scores",
+  "strengths",
+  "weaknesses",
+  "questions"
+ ],
+ "properties": {
+  "scores": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number",
+    "minimum": 1,
+    "maximum": 10
+   },
+   "minProperties": 1
+  },
+  "strengths": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "weaknesses": {
+   "type": "array",
+   "items": {
+    "type": [
+     "string",
+     "object"
+    ]
+   }
+  },
+  "questions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

@@ -1,0 +1,8 @@
+runs/
+.venv/
+__pycache__/
+.pytest_cache/
+.claude/settings.local.json
+# IEEE Access class and fonts: copyrighted, get them from IEEE (see README_pafac.md)
+.claude/pafac/templates/latex/ieee_access/*
+!.claude/pafac/templates/latex/ieee_access/main.tex

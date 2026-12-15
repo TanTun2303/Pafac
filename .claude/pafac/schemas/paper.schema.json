@@ -1,0 +1,130 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "paper",
+ "type": "object",
+ "required": [
+  "key",
+  "title",
+  "authors",
+  "year",
+  "venue",
+  "venue_type",
+  "citations",
+  "cites_per_year",
+  "rank_source",
+  "rank_tier",
+  "seed",
+  "auto_selected",
+  "oa"
+ ],
+ "properties": {
+  "key": {
+   "type": "string",
+   "minLength": 1
+  },
+  "title": {
+   "type": "string",
+   "minLength": 1
+  },
+  "authors": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "year": {
+   "type": "integer",
+   "minimum": 1900
+  },
+  "venue": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "venue_type": {
+   "enum": [
+    "journal",
+    "conference",
+    "preprint"
+   ]
+  },
+  "citations": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "cites_per_year": {
+   "type": "number",
+   "minimum": 0
+  },
+  "rank_source": {
+   "enum": [
+    "sjr",
+    "core",
+    "proxy",
+    "none"
+   ]
+  },
+  "rank_tier": {
+   "enum": [
+    "T1",
+    "T2",
+    "T3",
+    "unknown"
+   ]
+  },
+  "seed": {
+   "type": "boolean"
+  },
+  "auto_selected": {
+   "type": "boolean"
+  },
+  "oa": {
+   "type": "boolean"
+  },
+  "doi": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "arxiv_id": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "openalex_id": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "pdf_path": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  }
+ }
+}

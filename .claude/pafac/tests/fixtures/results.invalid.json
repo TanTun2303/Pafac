@@ -1,0 +1,47 @@
+{
+ "configs": [
+  "baseline",
+  "method"
+ ],
+ "per_seed": {
+  "baseline": {
+   "0": {
+    "accuracy": 0.9
+   }
+  },
+  "method": {
+   "0": {
+    "accuracy": 0.92
+   }
+  }
+ },
+ "summary": {
+  "baseline": {
+   "accuracy": {
+    "mean": 0.9,
+    "std": 0.01,
+    "ci95_low": 0.89,
+    "ci95_high": 0.91,
+    "n": 3
+   }
+  },
+  "method": {
+   "accuracy": {
+    "mean": 0.9,
+    "std": 0.01,
+    "ci95_low": 0.89,
+    "ci95_high": 0.91,
+    "n": 3
+   }
+  }
+ },
+ "tests": [
+  {
+   "metric": "accuracy",
+   "comparison": "method vs baseline",
+   "p_raw": 0.1,
+   "p_holm": 0.1,
+   "effect": 0.02
+  }
+ ]
+}

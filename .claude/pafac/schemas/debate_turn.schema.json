@@ -1,0 +1,278 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "debate_turn",
+ "type": "object",
+ "required": [
+  "agent",
+  "round",
+  "new_ideas",
+  "merges",
+  "withdrawals",
+  "scores",
+  "attacks"
+ ],
+ "properties": {
+  "agent": {
+   "enum": [
+    "I1",
+    "I2",
+    "I3"
+   ]
+  },
+  "round": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "new_ideas": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "parents",
+     "links",
+     "hypothesis",
+     "method_sketch",
+     "novelty_claim",
+     "nearest_prior_art",
+     "expected_contribution",
+     "protocol_id",
+     "datasets",
+     "baselines",
+     "metrics",
+     "compute",
+     "risks",
+     "kill_criteria",
+     "status"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^IDEA-\\d+$"
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1
+     },
+     "parents": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^IDEA-\\d+$"
+      }
+     },
+     "links": {
+      "type": "object",
+      "required": [
+       "gaps",
+       "problems",
+       "findings"
+      ],
+      "properties": {
+       "gaps": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "problems": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "findings": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "hypothesis": {
+      "type": "string",
+      "minLength": 1
+     },
+     "method_sketch": {
+      "type": "string",
+      "minLength": 1
+     },
+     "novelty_claim": {
+      "type": "string",
+      "minLength": 1
+     },
+     "nearest_prior_art": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "key",
+        "difference"
+       ],
+       "properties": {
+        "key": {
+         "type": "string",
+         "minLength": 1
+        },
+        "difference": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     },
+     "expected_contribution": {
+      "type": "string",
+      "minLength": 1
+     },
+     "protocol_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "datasets": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "baselines": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "metrics": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "compute": {
+      "type": "object",
+      "required": [
+       "vram_gb",
+       "gpu_hours"
+      ],
+      "properties": {
+       "vram_gb": {
+        "type": "number"
+       },
+       "gpu_hours": {
+        "type": "number"
+       }
+      }
+     },
+     "risks": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "kill_criteria": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "status": {
+      "enum": [
+       "active",
+       "merged",
+       "withdrawn"
+      ]
+     }
+    }
+   }
+  },
+  "merges": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "from",
+     "into"
+    ],
+    "properties": {
+     "from": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^IDEA-\\d+$"
+      },
+      "minItems": 1
+     },
+     "into": {
+      "type": "string",
+      "pattern": "^IDEA-\\d+$"
+     }
+    }
+   }
+  },
+  "withdrawals": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^IDEA-\\d+$"
+   }
+  },
+  "scores": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "idea_id",
+     "feasibility",
+     "novelty",
+     "significance",
+     "rationale"
+    ],
+    "properties": {
+     "idea_id": {
+      "type": "string",
+      "pattern": "^IDEA-\\d+$"
+     },
+     "feasibility": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 10
+     },
+     "novelty": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 10
+     },
+     "significance": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 10
+     },
+     "rationale": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "attacks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "idea_id",
+     "point"
+    ],
+    "properties": {
+     "idea_id": {
+      "type": "string",
+      "pattern": "^IDEA-\\d+$"
+     },
+     "point": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  }
+ }
+}

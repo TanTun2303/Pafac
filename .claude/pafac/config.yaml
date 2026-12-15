@@ -1,0 +1,37 @@
+version: v1-test
+report_language: en            # en | vi
+hardware:
+  gpu: "NVIDIA RTX 3080 Ti"
+  vram_gb: 12
+  allow_cpu_fallback: true
+budget:
+  gpu_hours_per_idea: 24
+  gpu_hours_run_cap: 48        # whole run incl. all loops (user may change)
+experiment:
+  seeds: 3
+  failed_run_retries: 1
+lit:
+  window_years: 3
+  auto_top_k: 5
+  min_verified_papers: 15
+  max_extra_search_rounds: 1
+  sources: [openalex, arxiv, semantic_scholar]
+  openalex_mailto: "set-your-email@example.com"
+debate:
+  time_cap_min: 60
+  stable_rounds: 2
+  max_rounds: 10
+  top_k: 5
+  score_weights: {feasibility: 0.34, novelty: 0.33, significance: 0.33}
+loops:
+  max_idea_changes: 1
+  max_reexperiments: 2
+review:
+  rounds: 3
+  restart_after_loop: true
+models:                        # after editing, run scripts/sync_models.py to rewrite the agent files
+  producer: claude-opus-5-5    # L1 L2 I1 I3 E W R2
+  critic: claude-fable-5-2     # I2 and R1
+paper:
+  templates: [ieee_access, ieeetran_journal, elsarticle]
+  max_compile_attempts: 5

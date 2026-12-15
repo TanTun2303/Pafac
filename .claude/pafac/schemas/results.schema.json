@@ -1,0 +1,143 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "results",
+ "type": "object",
+ "required": [
+  "split",
+  "configs",
+  "per_seed",
+  "summary",
+  "tests"
+ ],
+ "properties": {
+  "split": {
+   "enum": [
+    "val",
+    "test"
+   ]
+  },
+  "configs": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "minItems": 1
+  },
+  "per_seed": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     }
+    }
+   },
+   "minProperties": 1
+  },
+  "summary": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "object",
+     "required": [
+      "mean",
+      "std",
+      "ci95_low",
+      "ci95_high",
+      "n"
+     ],
+     "properties": {
+      "mean": {
+       "type": "number"
+      },
+      "std": {
+       "type": "number"
+      },
+      "ci95_low": {
+       "type": "number"
+      },
+      "ci95_high": {
+       "type": "number"
+      },
+      "n": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    }
+   },
+   "minProperties": 1
+  },
+  "tests": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "metric",
+     "comparison",
+     "p_raw",
+     "p_holm",
+     "effect"
+    ],
+    "properties": {
+     "metric": {
+      "type": "string"
+     },
+     "comparison": {
+      "type": "string"
+     },
+     "p_raw": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "p_holm": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "effect": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "test": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "paper_reported": {
+   "anyOf": [
+    {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  }
+ }
+}

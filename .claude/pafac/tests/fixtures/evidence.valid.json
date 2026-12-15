@@ -1,0 +1,10 @@
+{
+ "id": "E1",
+ "paper_key": "a2024",
+ "location": {
+  "page": 2,
+  "table": "1"
+ },
+ "kind": "number",
+ "content": "accuracy 0.95 on digits"
+}

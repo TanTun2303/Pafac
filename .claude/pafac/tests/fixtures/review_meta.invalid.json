@@ -1,0 +1,38 @@
+{
+ "cycle": 1,
+ "round": 1,
+ "scores": {
+  "novelty": 5,
+  "soundness": 6,
+  "clarity": 6,
+  "significance": 5,
+  "reproducibility": 7,
+  "overall": 6
+ },
+ "decision": "minor",
+ "issues": [
+  {
+   "id": "C1R1-1",
+   "level": "other",
+   "severity": "minor",
+   "location": "Sec 1",
+   "description": "d",
+   "required_action": "a",
+   "source": "r1"
+  }
+ ],
+ "audits": {
+  "numbers": {
+   "pass": true,
+   "mismatches": []
+  },
+  "citations": {
+   "pass": true,
+   "unknown_keys": []
+  },
+  "code": {
+   "findings": []
+  }
+ },
+ "venue_suggestions": []
+}

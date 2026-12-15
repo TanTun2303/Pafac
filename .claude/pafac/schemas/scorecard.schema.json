@@ -1,0 +1,98 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "scorecard",
+ "type": "object",
+ "required": [
+  "rounds",
+  "final_decision",
+  "test_evaluations",
+  "gpu_hours_used"
+ ],
+ "properties": {
+  "rounds": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "cycle",
+     "round",
+     "scores",
+     "decision"
+    ],
+    "properties": {
+     "cycle": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "round": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "scores": {
+      "type": "object",
+      "required": [
+       "novelty",
+       "soundness",
+       "clarity",
+       "significance",
+       "reproducibility",
+       "overall"
+      ],
+      "properties": {
+       "novelty": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 10
+       },
+       "soundness": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 10
+       },
+       "clarity": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 10
+       },
+       "significance": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 10
+       },
+       "reproducibility": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 10
+       },
+       "overall": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 10
+       }
+      }
+     },
+     "decision": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "final_decision": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "test_evaluations": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "gpu_hours_used": {
+   "type": "number"
+  }
+ }
+}

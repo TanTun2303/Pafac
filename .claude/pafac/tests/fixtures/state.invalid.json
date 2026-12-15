@@ -1,0 +1,36 @@
+{
+ "version": "v1-test",
+ "slug": "x",
+ "created": "2026-01-01T00:00:00",
+ "keywords": "k",
+ "dryrun": false,
+ "next": "9Z",
+ "history": [],
+ "counters": {
+  "lit_extra_search": 0,
+  "debate_round": 0,
+  "idea_changes": 0,
+  "reexperiments": 0,
+  "review_cycle": 1,
+  "review_round": 0,
+  "test_evaluations": 0
+ },
+ "budget": {
+  "gpu_hours_used": 0.0,
+  "per_idea": 24,
+  "run_cap": 48
+ },
+ "debate": {
+  "started_at": null,
+  "top_history": []
+ },
+ "selected_idea": null,
+ "task_version": 0,
+ "venue_template": null,
+ "queue": {
+  "pid": null,
+  "start_time": null,
+  "status": null
+ },
+ "open_issues": []
+}

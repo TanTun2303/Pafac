@@ -1,0 +1,270 @@
+{
+ "results": [
+  {
+   "id": "https://openalex.org/W900",
+   "title": "Toy Noise Robustness of Support Vector Machines on Small Digit Images",
+   "doi": "https://doi.org/10.9999/toy.2025.001",
+   "publication_date": "2025-03-01",
+   "publication_year": 2025,
+   "type": "article",
+   "cited_by_count": 24,
+   "authorships": [
+    {
+     "author": {
+      "display_name": "Ada Toyfield"
+     }
+    }
+   ],
+   "open_access": {
+    "is_oa": true
+   },
+   "abstract_inverted_index": {
+    "We": [
+     0
+    ],
+    "evaluate": [
+     1
+    ],
+    "an": [
+     2
+    ],
+    "RBF": [
+     3
+    ],
+    "support": [
+     4
+    ],
+    "vector": [
+     5
+    ],
+    "machine": [
+     6
+    ],
+    "on": [
+     7
+    ],
+    "the": [
+     8
+    ],
+    "8x8": [
+     9
+    ],
+    "digits": [
+     10
+    ],
+    "dataset": [
+     11
+    ],
+    "under": [
+     12
+    ],
+    "additive": [
+     13
+    ],
+    "Gaussian": [
+     14
+    ],
+    "input": [
+     15
+    ],
+    "noise": [
+     16,
+     22
+    ],
+    "and": [
+     17
+    ],
+    "report": [
+     18
+    ],
+    "accuracy": [
+     19
+    ],
+    "at": [
+     20
+    ],
+    "several": [
+     21
+    ],
+    "levels.": [
+     23
+    ]
+   },
+   "primary_location": {
+    "source": {
+     "id": "https://openalex.org/S0",
+     "display_name": "Toy Journal of Pattern Tests",
+     "type": "journal",
+     "issn": []
+    }
+   },
+   "best_oa_location": null,
+   "locations": [],
+   "_source_stats": {
+    "2yr_mean_citedness": 5.1,
+    "h_index": 80
+   }
+  },
+  {
+   "id": "https://openalex.org/W901",
+   "title": "Toy Gaussian Augmentation Improves Small Classifiers",
+   "doi": "https://doi.org/10.9999/toy.2025.002",
+   "publication_date": "2025-09-15",
+   "publication_year": 2025,
+   "type": "article",
+   "cited_by_count": 15,
+   "authorships": [
+    {
+     "author": {
+      "display_name": "Ben Mockman"
+     }
+    }
+   ],
+   "open_access": {
+    "is_oa": true
+   },
+   "abstract_inverted_index": {
+    "We": [
+     0
+    ],
+    "train": [
+     1
+    ],
+    "small": [
+     2
+    ],
+    "classifiers": [
+     3
+    ],
+    "with": [
+     4,
+     14
+    ],
+    "Gaussian": [
+     5
+    ],
+    "noise": [
+     6
+    ],
+    "augmentation": [
+     7
+    ],
+    "and": [
+     8
+    ],
+    "measure": [
+     9
+    ],
+    "accuracy": [
+     10
+    ],
+    "on": [
+     11
+    ],
+    "noisy": [
+     12
+    ],
+    "digits": [
+     13
+    ],
+    "a": [
+     15
+    ],
+    "fixed": [
+     16
+    ],
+    "split.": [
+     17
+    ]
+   },
+   "primary_location": {
+    "source": {
+     "id": "https://openalex.org/S1",
+     "display_name": "Toy Journal of Pattern Tests",
+     "type": "journal",
+     "issn": []
+    }
+   },
+   "best_oa_location": null,
+   "locations": [],
+   "_source_stats": {
+    "2yr_mean_citedness": 5.1,
+    "h_index": 80
+   }
+  },
+  {
+   "id": "https://openalex.org/W902",
+   "title": "Toy Denoising Projections for Low Resolution Digits",
+   "doi": "https://doi.org/10.9999/toy.2024.003",
+   "publication_date": "2024-11-20",
+   "publication_year": 2024,
+   "type": "article",
+   "cited_by_count": 9,
+   "authorships": [
+    {
+     "author": {
+      "display_name": "Cora Sample"
+     }
+    }
+   ],
+   "open_access": {
+    "is_oa": false
+   },
+   "abstract_inverted_index": {
+    "PCA": [
+     0
+    ],
+    "projections": [
+     1
+    ],
+    "remove": [
+     2
+    ],
+    "part": [
+     3
+    ],
+    "of": [
+     4
+    ],
+    "the": [
+     5
+    ],
+    "Gaussian": [
+     6
+    ],
+    "noise": [
+     7
+    ],
+    "from": [
+     8
+    ],
+    "8x8": [
+     9
+    ],
+    "digits": [
+     10
+    ],
+    "before": [
+     11
+    ],
+    "classification.": [
+     12
+    ]
+   },
+   "primary_location": {
+    "source": {
+     "id": "https://openalex.org/S2",
+     "display_name": "Toy Conference on Learning",
+     "type": "conference",
+     "issn": []
+    }
+   },
+   "best_oa_location": null,
+   "locations": [],
+   "_source_stats": {
+    "2yr_mean_citedness": 2.4,
+    "h_index": 30
+   }
+  }
+ ]
+}
